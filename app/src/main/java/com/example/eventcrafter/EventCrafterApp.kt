@@ -1,6 +1,6 @@
 package com.example.eventcrafter
 
-import android.widget.Button
+import com.example.eventcrafter.ui.screens.HomeScreen
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -11,8 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Button
+import com.example.eventcrafter.ui.screens.AddEditGameScreen
+import com.example.eventcrafter.ui.screens.EventDetailsScreen
+import com.example.eventcrafter.ui.screens.EventSetupScreen
+import com.example.eventcrafter.ui.screens.GameLibraryScreen
+import com.example.eventcrafter.ui.screens.ViewEventsScreen
+
 @Composable
 fun EventCrafterApp(
     navController: NavHostController = rememberNavController()
@@ -24,20 +28,31 @@ fun EventCrafterApp(
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(route = EventCrafterScreen.StartHome.name) {
-                Column {
-                    Text("welcome home")
-                    Button(onClick = {navController.navigate(EventCrafterScreen.EventSetup.name)}){Text("ToEventSetup")}
-                    Button(onClick = {navController.navigate(EventCrafterScreen.GameLibrary.name)}){Text("ToGameLibrary")}
-                    Button(onClick = {navController.navigate(EventCrafterScreen.ViewEvents.name)}){Text("ToViewEvents")}
-
-
-                }
+                HomeScreen(
+                    onCreateEvent = { navController.navigate(EventCrafterScreen.EventSetup.name) },
+                    onGameLibrary = { navController.navigate(EventCrafterScreen.GameLibrary.name) },
+                    onViewEvents = { navController.navigate(EventCrafterScreen.ViewEvents.name) }
+                )
             }
-            composable(route = EventCrafterScreen.EventSetup.name) { Text("EventSetup") }
-            composable(route = EventCrafterScreen.GameLibrary.name) { Text("EventGameLibrary") }
-            composable(route = EventCrafterScreen.AddEditGame.name) { Text("EventAddEditGame") }
-            composable(route = EventCrafterScreen.ViewEvents.name) { Text("EventViewEvents") }
-            composable(route = EventCrafterScreen.EventDetails.name) { Text("EventEventDetails") }
+            composable(route = EventCrafterScreen.EventSetup.name) {
+                EventSetupScreen()
+            }
+            composable(route = EventCrafterScreen.GameLibrary.name) {
+                GameLibraryScreen(
+                    onAddEditGame = {navController.navigate(EventCrafterScreen.AddEditGame.name) }
+                )
+            }
+            composable(route = EventCrafterScreen.AddEditGame.name) {
+                AddEditGameScreen()
+            }
+            composable(route = EventCrafterScreen.ViewEvents.name) {
+                ViewEventsScreen(
+                    onEventDetails = {navController.navigate(EventCrafterScreen.EventDetails.name)}
+                )
+            }
+            composable(route = EventCrafterScreen.EventDetails.name) {
+                EventDetailsScreen()
+            }
         }
     }
 }
