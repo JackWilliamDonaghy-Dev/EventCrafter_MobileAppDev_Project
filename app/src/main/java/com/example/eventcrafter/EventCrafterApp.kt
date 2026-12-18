@@ -10,6 +10,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.example.eventcrafter.ui.screens.AddEditGameScreen
 import com.example.eventcrafter.ui.screens.EventDetailsScreen
 import com.example.eventcrafter.ui.screens.EventSetupScreen
@@ -39,10 +41,23 @@ fun EventCrafterApp(
             composable(route = EventCrafterScreen.GameLibrary.name) {
                 GameLibraryScreen(
                     onAddEditGame = { navController.navigate(EventCrafterScreen.AddEditGame.name) },
-                    onGameClick = {},
+                    onGameClick = {
+                            navController.navigate("${EventCrafterScreen.AddEditGame.name}/$it")
+                    },
                 )
             }
             composable(route = EventCrafterScreen.AddEditGame.name) {
+                AddEditGameScreen(
+                    navigateBack = { navController.popBackStack() },
+                    onNavigateUp = { navController.navigateUp() }
+                )
+            }
+            composable(
+                route = "${EventCrafterScreen.AddEditGame.name}/{gameId}",
+                arguments = listOf(navArgument("gameId") {
+                    type = NavType.IntType
+                })
+            ) {
                 AddEditGameScreen(
                     navigateBack = { navController.popBackStack() },
                     onNavigateUp = { navController.navigateUp() }
