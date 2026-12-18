@@ -7,7 +7,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -39,7 +38,8 @@ fun EventCrafterApp(
             }
             composable(route = EventCrafterScreen.GameLibrary.name) {
                 GameLibraryScreen(
-                    onAddEditGame = {navController.navigate(EventCrafterScreen.AddEditGame.name) }
+                    onAddEditGame = { navController.navigate(EventCrafterScreen.AddEditGame.name) },
+                    onGameClick = {},
                 )
             }
             composable(route = EventCrafterScreen.AddEditGame.name) {
