@@ -2,9 +2,9 @@ package com.example.eventcrafter.data
 
 import androidx.room.Entity
 
-@Entity(primaryKeys = ["gameId","eventId"])
+@Entity(primaryKeys = ["gameId","eventId"], tableName = "eventgames")
 data class EventGame(
-    val gameId: Long,
-    val songId: Long,
+    val gameId: Int,
+    val eventId: Int,
     val reflection: String? = null
 )
