@@ -36,7 +36,10 @@ fun EventCrafterApp(
                 )
             }
             composable(route = EventCrafterScreen.EventSetup.name) {
-                EventSetupScreen()
+                EventSetupScreen(
+                    navigateBack = { navController.popBackStack() },
+                    onNavigateUp = { navController.navigateUp() }
+                )
             }
             composable(route = EventCrafterScreen.GameLibrary.name) {
                 GameLibraryScreen(
@@ -63,13 +66,27 @@ fun EventCrafterApp(
                     onNavigateUp = { navController.navigateUp() }
                 )
             }
+
             composable(route = EventCrafterScreen.ViewEvents.name) {
                 ViewEventsScreen(
-                    onEventDetails = {navController.navigate(EventCrafterScreen.EventDetails.name)}
+                    onAddEditEvent = {
+                        navController.navigate(EventCrafterScreen.EventSetup.name)
+                    },
+                    onEventClick = {
+                        navController.navigate("${EventCrafterScreen.EventSetup.name}/$it")
+                    },
                 )
             }
-            composable(route = EventCrafterScreen.EventDetails.name) {
-                EventDetailsScreen()
+            composable(
+                route = "${EventCrafterScreen.EventSetup.name}/{eventId}",
+                arguments = listOf(navArgument("eventId") {
+                    type = NavType.IntType
+                })
+            ) {
+               EventSetupScreen(
+                    navigateBack = { navController.popBackStack() },
+                    onNavigateUp = { navController.navigateUp() }
+                )
             }
         }
     }

@@ -1,9 +1,7 @@
 package com.example.eventcrafter.ui.screens
 
-import android.window.BackEvent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -14,13 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.eventcrafter.ui.AppViewModelProvider
-import com.example.eventcrafter.ui.viewmodels.AddEditGameViewModel
-import com.example.eventcrafter.ui.viewmodels.GameDetails
-import com.example.eventcrafter.ui.viewmodels.GameUiState
+import com.example.eventcrafter.ui.viewmodels.AddEditEventViewModel
+import com.example.eventcrafter.ui.viewmodels.EventDetails
+import com.example.eventcrafter.ui.viewmodels.EventUiState
 import kotlinx.coroutines.launch
 
 @Composable
@@ -28,23 +25,23 @@ fun EventSetupScreen(
     navigateBack: () -> Unit,
     onNavigateUp: () -> Unit,
     canNavigateBack: Boolean = true,
-    viewModel: AddEditGameViewModel = viewModel(factory = AppViewModelProvider.Factory)
+    viewModel: AddEditEventViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val coroutineScope = rememberCoroutineScope()
 
 
     EventEntryBody(
-        gameUiState = viewModel.gameUiState,
-        onGameValueChange = viewModel::updateUiState,
+        eventUiState = viewModel.eventUiState,
+        onEventValueChange = viewModel::updateUiState,
         onSaveClick = {
             coroutineScope.launch {
-                viewModel.saveGame()
+                viewModel.saveEvent()
                 navigateBack()
             }
         },
         onDeleteClick = {
             coroutineScope.launch {
-                viewModel.deleteGame()
+                viewModel.deleteEvent()
                 navigateBack()
             }
         },
@@ -56,8 +53,8 @@ fun EventSetupScreen(
 
 @Composable
 fun EventEntryBody(
-    gameUiState: GameUiState,
-    onGameValueChange: (GameDetails) -> Unit,
+    eventUiState: EventUiState,
+    onEventValueChange: (EventDetails) -> Unit,
     onSaveClick: () -> Unit,
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -66,40 +63,41 @@ fun EventEntryBody(
         modifier = modifier
     ) {
         EventInputForm(
-            gameDetails = gameUiState.gameDetails,
-            onValueChange = onGameValueChange,
+            eventDetails = eventUiState.eventDetails,
+            onValueChange = onEventValueChange,
             modifier = Modifier.fillMaxWidth()
         )
 
         Button(
             onClick = onSaveClick,
-            enabled = gameUiState.isEntryValid,
+            enabled = eventUiState.isEntryValid,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Save")
         }
         OutlinedButton(
             onClick = onDeleteClick,
-            enabled = gameUiState.isEntryValid,
+            enabled = eventUiState.isEntryValid,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Delete")
         }
     }
 }
+
 @Composable
 fun EventInputForm(
-    gameDetails: GameDetails,
+    eventDetails: EventDetails,
     modifier: Modifier = Modifier,
-    onValueChange: (GameDetails) -> Unit = {},
+    onValueChange: (EventDetails) -> Unit = {},
     enabled: Boolean = true
 ) {
     Column(
         modifier = modifier
     ) {
         OutlinedTextField(
-            value = gameDetails.name,
-            onValueChange = { onValueChange(gameDetails.copy(name = it)) },
+            value = eventDetails.name,
+            onValueChange = { onValueChange(eventDetails.copy(name = it)) },
             label = { Text("Event Name") },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -107,8 +105,8 @@ fun EventInputForm(
         )
 
         OutlinedTextField(
-            value = gameDetails.instructions,
-            onValueChange = { onValueChange(gameDetails.copy(instructions = it)) },
+            value = eventDetails.reflection ?: "",
+            onValueChange = { onValueChange(eventDetails.copy(reflection = it)) },
             label = { Text("Reflection") },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -117,8 +115,8 @@ fun EventInputForm(
         )
 
         OutlinedTextField(
-            value = gameDetails.estDuration,
-            onValueChange = { onValueChange(gameDetails.copy(estDuration = it)) },
+            value = eventDetails.givenDuration,
+            onValueChange = { onValueChange(eventDetails.copy(givenDuration = it)) },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Number
             ),
