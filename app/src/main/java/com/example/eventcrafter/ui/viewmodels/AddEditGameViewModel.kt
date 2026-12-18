@@ -59,7 +59,7 @@ class AddEditGameViewModel(
         private set
 
     private val gameId: Int? =
-        checkNotNull(savedStateHandle["gameId"])
+        savedStateHandle["gameId"]
 
     init {
         if (gameId != null) {
@@ -97,6 +97,10 @@ class AddEditGameViewModel(
             }
 
         }
+    }
+
+    suspend fun deleteGame() {
+        eventCrafterRepository.delete(gameUiState.gameDetails.toGame())
     }
 }
 

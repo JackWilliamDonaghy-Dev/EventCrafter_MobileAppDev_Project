@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +42,12 @@ fun AddEditGameScreen(
                 navigateBack()
             }
         },
+        onDeleteClick = {
+            coroutineScope.launch {
+                viewModel.deleteGame()
+                navigateBack()
+            }
+        },
         modifier = Modifier
             .verticalScroll(rememberScrollState())
             .fillMaxWidth()
@@ -52,6 +59,7 @@ fun GameEntryBody(
     gameUiState: GameUiState,
     onGameValueChange: (GameDetails) -> Unit,
     onSaveClick: () -> Unit,
+    onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -69,6 +77,13 @@ fun GameEntryBody(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Save")
+        }
+        OutlinedButton(
+            onClick = onDeleteClick,
+            enabled = gameUiState.isEntryValid,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Delete")
         }
 
         // YOUR CANCEL BUTTON WILL GO HERE
