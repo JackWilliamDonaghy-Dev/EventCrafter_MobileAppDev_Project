@@ -44,11 +44,6 @@ interface EventCrafterDao {
 
     //EventGames Data interactions
 
-
-    //@Query("SELECT * FROM eventgames")
-    //    fun getEventAndGame(gameId: Int): Flow<>
-
-    //
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertEventGame(eventGame: EventGame)
 
