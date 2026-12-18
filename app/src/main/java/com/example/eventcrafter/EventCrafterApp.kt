@@ -43,7 +43,10 @@ fun EventCrafterApp(
                 )
             }
             composable(route = EventCrafterScreen.AddEditGame.name) {
-                AddEditGameScreen()
+                AddEditGameScreen(
+                    navigateBack = { navController.popBackStack() },
+                    onNavigateUp = { navController.navigateUp() }
+                )
             }
             composable(route = EventCrafterScreen.ViewEvents.name) {
                 ViewEventsScreen(

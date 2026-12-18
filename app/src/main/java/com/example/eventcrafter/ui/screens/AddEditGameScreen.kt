@@ -39,11 +39,6 @@ fun AddEditGameScreen(
             }
         },
         modifier = Modifier
-            .padding(
-                start = innerPadding.calculateStartPadding(LocalLayoutDirection.current),
-                end = innerPadding.calculateEndPadding(LocalLayoutDirection.current),
-                top = innerPadding.calculateTopPadding()
-            )
             .verticalScroll(rememberScrollState())
             .fillMaxWidth()
     )
