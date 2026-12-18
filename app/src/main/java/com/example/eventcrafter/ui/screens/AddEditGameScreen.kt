@@ -4,11 +4,14 @@ import android.window.BackEvent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.eventcrafter.ui.AppViewModelProvider
 import com.example.eventcrafter.ui.viewmodels.AddEditGameViewModel
@@ -27,8 +30,8 @@ fun AddEditGameScreen(
 
 
     GameEntryBody(
-        itemUiState = viewModel.gameUiState,
-        onItemValueChange = viewModel::updateUiState,
+        gameUiState = viewModel.gameUiState,
+        onGameValueChange = viewModel::updateUiState,
         onSaveClick = {
             coroutineScope.launch {
                 viewModel.saveGame()
@@ -57,7 +60,7 @@ fun GameEntryBody(
         modifier = modifier
     ) {
         GameInputForm(
-            itemDetails = gameUiState.gameDetails,
+            gameDetails = gameUiState.gameDetails,
             onValueChange = onGameValueChange,
             modifier = Modifier.fillMaxWidth()
         )
