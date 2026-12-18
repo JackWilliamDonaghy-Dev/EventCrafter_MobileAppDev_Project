@@ -13,6 +13,7 @@ import com.example.eventcrafter.data.Game
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.text.toIntOrNull
 
 data class GameUiState(
     val gameDetails: GameDetails = GameDetails(),
@@ -41,11 +42,12 @@ fun Game.toGameUiState(isEntryValid: Boolean = false): GameUiState =
         isEntryValid = isEntryValid
     )
 
-fun Game.toItemDetails(): GameDetails = GameDetails(
+fun Game.toGameDetails(): GameDetails = GameDetails(
     id = id,
     name = name,
-    price = price.toString(),
-    quantity = quantity.toString()
+    estDuration = estDuration.toString(),
+    instructions = instructions?: "",
+    photograph = photograph
 )
 
 class AddEditGameViewModel(
