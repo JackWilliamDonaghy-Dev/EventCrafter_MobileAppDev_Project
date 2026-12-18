@@ -85,8 +85,6 @@ fun GameEntryBody(
         ) {
             Text("Delete")
         }
-
-        // YOUR CANCEL BUTTON WILL GO HERE
     }
 }
 @Composable

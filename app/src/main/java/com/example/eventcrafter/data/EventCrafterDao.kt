@@ -36,7 +36,7 @@ interface EventCrafterDao {
     @Delete
     suspend fun delete(event: Event)
 
-    @Query("SELECT * FROM events ORDER BY name ASC")
+    @Query("SELECT * FROM events ORDER BY date DESC")
     fun getAllEvents(): Flow<List<Event>>
 
     @Query("SELECT * FROM events WHERE id = :id")
