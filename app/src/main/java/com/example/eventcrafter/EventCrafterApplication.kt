@@ -4,7 +4,7 @@ import android.app.Application
 import com.example.eventcrafter.data.AppContainer
 import com.example.eventcrafter.data.AppDataContainer
 
-class InventoryApplication : Application() {
+class EventCrafterApplication : Application() {
 
     lateinit var container: AppContainer
 

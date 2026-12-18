@@ -1,0 +1,17 @@
+package com.example.eventcrafter.ui
+
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.eventcrafter.EventCrafterApplication
+import com.example.eventcrafter.ui.viewmodels.GameLibraryViewModel
+
+object AppViewModelProvider {
+    val Factory = viewModelFactory {
+        initializer {
+            GameLibraryViewModel(EventCrafterApplication().container.eventCrafterRepository)
+        }
+    }
+}
+fun CreationExtras.EventCrafterApplication(): EventCrafterApplication = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as EventCrafterApplication)
