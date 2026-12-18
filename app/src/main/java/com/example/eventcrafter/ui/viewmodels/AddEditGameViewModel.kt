@@ -58,15 +58,17 @@ class AddEditGameViewModel(
     var gameUiState by mutableStateOf(GameUiState())
         private set
 
-    private val itemId: Int =
-        checkNotNull(savedStateHandle["${EventCrafterScreen.AddEditGame.name}"])
+    private val gameId: Int? =
+        checkNotNull(savedStateHandle["gameId"])
 
     init {
-        viewModelScope.launch {
-            gameUiState = eventCrafterRepository.getGame(itemId)
-                .filterNotNull()
-                .first()
-                .toGameUiState(true)
+        if (gameId != null) {
+            viewModelScope.launch {
+                gameUiState = eventCrafterRepository.getGame(gameId)
+                    .filterNotNull()
+                    .first()
+                    .toGameUiState(true)
+            }
         }
     }
     private fun validateInput(
@@ -87,7 +89,13 @@ class AddEditGameViewModel(
 
     suspend fun saveGame() {
         if (validateInput()) {
-            eventCrafterRepository.insertGame(gameUiState.gameDetails.toGame())
+            if (gameId == null) {
+                eventCrafterRepository.insertGame(gameUiState.gameDetails.toGame())
+            }
+            else {
+                eventCrafterRepository.update(gameUiState.gameDetails.toGame())
+            }
+
         }
     }
 }
